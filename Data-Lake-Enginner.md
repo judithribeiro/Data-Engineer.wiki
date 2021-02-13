@@ -47,31 +47,31 @@ DBT ( Estou rodando local)
     REGION 'us-east-2'
     iam_role 'arn:aws:iam::736529293817:role/redshift-IamProductionRedshiftSpectrumRole-LGW3N55ZVXBV';
 
+Rodar os scripts sql no redshift para aparecer os schemas dos datasses do glue
+
+
     Acrescenta o diretorio staging com:
     schema.yml ( acrescenta a configuração do glue, o database e a tabela e o schema)
-    imovel.sql ( Fazer select no bucket)
+    imovel.sql ( Fazer select no bucket de acordo com as variaveis passado no schema.yml)
 
     dbt run ( quando for rodar local )
 
 
+Rodar os scripts sql no redshift para aparecer a table com os dados
+
 
 DBT AWS
-make push-to-ecr
-Subir task_definition.yml no cloudFormation 
-
-
-Rodar os scripts sql no redshift para aparecer os schemas dos datasses do glue
-
-
-
-
-
     Copiar o profiles.yml para gerar a imagem
     cd /Users/resale/.dbt
     cp -r profiles.yml /Users/resale/Desktop/Projetos/Data_lake_Enginner/docker/dbt/profiles.yml
-
     export $ENVIRONMENT = production
     export $AWS_REGION = us-east-2
+
+    make push-to-ecr
+    Subir task_definition.yml no cloudFormation 
+    Criar uma dag no Airflow apontando para imagem do dbt
+
+
 
     Subir o 7.emr
     Make push-to-ecr
